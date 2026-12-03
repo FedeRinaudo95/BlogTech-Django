@@ -1,27 +1,224 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Registrarse | BlogTech</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f4f8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .contenedor {
+            display: flex;
+            width: 850px;
+            max-width: 100%;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px #00000015;
+        }
+
+        .bienvenida {
+            width: 45%;
+            background: #193450;
+            color: white;
+            padding: 45px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .bienvenida h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .bienvenida p {
+            line-height: 1.7;
+            color: #dce6f1;
+        }
+
+        .formulario {
+            width: 55%;
+            padding: 35px 45px;
+        }
+
+        h2 {
+            color: #193450;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #d7dce2;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #aac5e4;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #193450;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #294e73;
+        }
+
+        a {
+            color: #193450;
+            font-weight: bold;
+        }
+
+        .enlace {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .campo {
+            margin-bottom: 8px;
+        }
+
+        .ayuda {
+            font-size: 12px;
+            color: #666;
+            margin: -5px 0 15px;
+        }
+
+        .error {
+            color: #b42318;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .contenedor {
+                flex-direction: column;
+            }
+
+            .bienvenida, .formulario {
+                width: 100%;
+                padding: 30px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Crear cuenta en BlogTech</h1>
+<div class="contenedor">
 
-    <form method="POST">
-        {% csrf_token %}
+    <div class="bienvenida">
+        <h1>BlogTech</h1>
+        <p>
+            Sumate a nuestra comunidad.
+            Compartí tus ideas, publicá artículos
+            y aprendé sobre tecnología.
+        </p>
+    </div>
 
-        {{ formulario.as_p }}
+    <div class="formulario">
 
-        <button type="submit">
-            Registrarme
-        </button>
-    </form>
+        <h2>Crear una cuenta</h2>
 
-    <a href="{% url 'lista_posts' %}">
-        Volver al blog
-    </a>
+        <p class="subtitulo">
+            Completá tus datos para comenzar.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if formulario.non_field_errors %}
+                <div class="error">
+                    {{ formulario.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for campo in formulario %}
+                <div class="campo">
+
+                    <label for="{{ campo.id_for_label }}">
+                        {{ campo.label }}
+                    </label>
+
+                    {{ campo }}
+
+                    {% if campo.errors %}
+                        <div class="error">
+                            {{ campo.errors }}
+                        </div>
+                    {% endif %}
+
+                    {% if campo.help_text %}
+                        <div class="ayuda">
+                            {{ campo.help_text }}
+                        </div>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+
+            <button type="submit">
+                Crear cuenta
+            </button>
+
+        </form>
+
+        <div class="enlace">
+            <p>
+                ¿Ya tenés una cuenta?
+                <a href="{% url 'login' %}">
+                    Iniciar sesión
+                </a>
+            </p>
+
+            <a href="{% url 'lista_posts' %}">
+                Volver al blog
+            </a>
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 </html>
+

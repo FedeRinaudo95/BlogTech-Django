@@ -3,25 +3,196 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Iniciar sesión | BlogTech</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f4f8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .contenedor {
+            display: flex;
+            width: 850px;
+            max-width: 100%;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px #00000015;
+        }
+
+        .bienvenida {
+            width: 45%;
+            background: #193450;
+            color: white;
+            padding: 55px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .bienvenida h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .bienvenida p {
+            line-height: 1.7;
+            color: #dce6f1;
+        }
+
+        .formulario {
+            width: 55%;
+            padding: 45px;
+        }
+
+        .formulario h2 {
+            color: #193450;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #d7dce2;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #aac5e4;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #193450;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #294e73;
+        }
+
+        a {
+            color: #193450;
+            font-weight: bold;
+        }
+
+        .enlace {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .error {
+            color: #b42318;
+            background: #fff1f0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 650px) {
+            .contenedor {
+                flex-direction: column;
+            }
+
+            .bienvenida, .formulario {
+                width: 100%;
+                padding: 30px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Iniciar sesión</h1>
+<div class="contenedor">
 
-    <form method="POST">
-        {% csrf_token %}
+    <div class="bienvenida">
+        <h1>BlogTech</h1>
+        <p>
+            Un espacio para compartir conocimientos,
+            descubrir ideas y aprender sobre tecnología.
+        </p>
+    </div>
 
-        {{ form.as_p }}
+    <div class="formulario">
 
-        <button type="submit">
-            Ingresar
-        </button>
-    </form>
+        <h2>¡Bienvenido de nuevo!</h2>
 
-    <a href="{% url 'registro' %}">
-        ¿No tenés cuenta? Registrate
-    </a>
+        <p class="subtitulo">
+            Ingresá a tu cuenta para continuar.
+        </p>
+
+        {% if form.errors %}
+            <div class="error">
+                Usuario o contraseña incorrectos.
+                Intentá nuevamente.
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="id_username">Usuario</label>
+            {{ form.username }}
+
+            <label for="id_password">Contraseña</label>
+            {{ form.password }}
+
+            <input type="hidden"
+                   name="next"
+                   value="{{ next }}">
+
+            <button type="submit">
+                Iniciar sesión
+            </button>
+        </form>
+
+        <div class="enlace">
+            <p>
+                ¿Todavía no tenés cuenta?
+                <a href="{% url 'registro' %}">
+                    Registrate
+                </a>
+            </p>
+
+            <a href="{% url 'lista_posts' %}">
+                Volver al blog
+            </a>
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 </html>
