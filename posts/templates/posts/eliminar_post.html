@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eliminar publicación | BlogTech</title>
+</head>
+<body>
+
+    <h1>Eliminar publicación</h1>
+
+    <p>
+        ¿Estás seguro de que querés eliminar
+        "{{ post.titulo }}"?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">
+            Sí, eliminar publicación
+        </button>
+    </form>
+
+    <a href="{% url 'lista_posts' %}">
+        Cancelar y volver al blog
+    </a>
+
+</body>
+</html>

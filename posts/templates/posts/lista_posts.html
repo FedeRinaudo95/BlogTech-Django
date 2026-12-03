@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BlogTech</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+        }
+        header {
+            background-color: #17324d;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        article {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+
+<header>
+    <h1>BlogTech</h1>
+    <p>Mi primer blog con Python y Django</p>
+
+    {% if user.is_authenticated %}
+
+        <p>Bienvenido, {{ user.username }}</p>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">
+                Cerrar sesión
+            </button>
+        </form>
+
+    {% else %}
+
+        <a href="{% url 'login' %}"
+           style="color:white; margin-right:15px;">
+            Iniciar sesión
+        </a>
+
+        <a href="{% url 'registro' %}"
+           style="color:white;">
+            Registrarse
+        </a>
+
+    {% endif %}
+</header>
+
+
+<main>
+    <h2>Últimas publicaciones</h2>
+
+{% if user.is_authenticated %}
+    <a href="{% url 'crear_post' %}"
+       style="display:inline-block;
+              background:#17324d;
+              color:white;
+              padding:12px 20px;
+              border-radius:8px;
+              text-decoration:none;
+              margin-bottom:20px;">
+        + Crear publicación
+    </a>
+{% endif %}
+
+
+    {% for post in publicaciones %}
+        <article>
+            <h2>{{ post.titulo }}</h2>
+
+            <p>Autor: {{ post.autor.username }}</p>
+            <p>Categoría: {{ post.categoria }}</p>
+            <p>Fecha: {{ post.fecha_creacion|date:"d/m/Y" }}</p>
+
+            {% if post.imagen %}
+                <img src="{{ post.imagen.url }}"
+                     alt="{{ post.titulo }}"
+                     style="max-width:100%;">
+            {% endif %}
+
+            <p>{{ post.contenido|truncatewords:40 }}</p>
+            <a href="{% url 'detalle_post' post.pk %}">
+    Leer más →
+
+{% if user.is_authenticated and post.autor == user %}
+    <a href="{% url 'editar_post' post.pk %}"
+       style="display:inline-block;
+              background:#e6a23c;
+              color:white;
+              padding:10px 15px;
+              border-radius:8px;
+              text-decoration:none;
+              margin-top:10px;">
+        Editar publicación
+    </a>
+
+<a href="{% url 'eliminar_post' post.pk %}"
+   style="display:inline-block;
+          background:#c0392b;
+          color:white;
+          padding:10px 15px;
+          border-radius:8px;
+          text-decoration:none;
+          margin-top:10px;">
+    Eliminar publicación
+</a>
+
+{% endif %}
+
+</a>
+        </article>
+    {% empty %}
+        <p>Todavía no hay publicaciones disponibles.</p>
+    {% endfor %}
+</main>
+
+</body>
+</html>

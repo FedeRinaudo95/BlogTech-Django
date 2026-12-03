@@ -1,0 +1,24 @@
+
+# Entorno virtual
+.venv/
+venv/
+
+# Variables privadas
+.env
+
+# Archivos Python temporales
+__pycache__/
+*.pyc
+
+# Base de datos local
+db.sqlite3
+
+# Imágenes subidas durante las pruebas
+media/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/

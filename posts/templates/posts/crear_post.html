@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear publicación | BlogTech</title>
+</head>
+<body>
+
+    <h1>Crear nueva publicación</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ formulario.as_p }}
+
+        <button type="submit">
+            Guardar publicación
+        </button>
+    </form>
+
+    <a href="{% url 'lista_posts' %}">
+        Volver al blog
+    </a>
+
+</body>
+</html>
