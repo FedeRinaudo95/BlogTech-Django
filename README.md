@@ -34,8 +34,8 @@ Permite gestionar publicaciones, cargar imágenes y administrar usuarios mediant
 ### 1. Clonar el repositorio
 
 ```bash
-git clone URL_DEL_REPOSITORIO
-cd blog_python
+git clone https://github.com/FedeRinaudo95/BlogTech-Django.git
+cd BlogTech-Django
 ```
 
 ### 2. Crear un entorno virtual
